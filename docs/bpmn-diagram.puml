@@ -1,0 +1,19 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+start
+:Вход пользователя;
+:Проверка профиля;
+:Ввод данных;
+
+if (Данные заполнены?) then (Да)
+  :Расчёт;
+  :Вывод списка;
+else (Нет)
+  :Ввод данных;
+endif
+
+:Сохранение выбора;
+stop
+@enduml

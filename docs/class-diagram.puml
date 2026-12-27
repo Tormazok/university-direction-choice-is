@@ -1,0 +1,54 @@
+@startuml
+skinparam defaultFontName Arial
+
+class User {
+  -id: int
+  -email: string
+  -password_hash: string
+  -role: string
+  -created_at: datetime
+  +login(): bool
+  +logout(): void
+  +updateProfile(data): void
+}
+
+class Applicant {
+  -full_name: string
+  -interests: json
+  +addExamResult(subject, score, year): void
+  +setInterests(tags): void
+  +getRecommendations(): List
+}
+
+class Direction {
+  -id: int
+  -faculty_id: int
+  -code: string
+  -name: string
+  -pass_score: int
+  -quota: int
+  +getPassScore(): int
+  +getDetails(): Direction
+}
+
+class RecommendationEngine {
+  -weights: json
+  -criteria: List
+  +calculateMatch(user, direction): float
+  +rank(list): List
+  +setWeights(weights): void
+}
+
+class CatalogService {
+  -repository: DBRepository
+  +findDirections(filters): List
+  +getFaculty(id): Faculty
+  +updatePassScores(): void
+}
+
+User <|-- Applicant
+Applicant ..> RecommendationEngine : uses
+RecommendationEngine ..> Direction
+RecommendationEngine ..> ExamResult
+CatalogService --> Direction
+@enduml

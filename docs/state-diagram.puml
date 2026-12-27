@@ -1,0 +1,15 @@
+@startuml
+skinparam defaultFontName Arial
+
+[*] --> Черновик : создание
+
+Черновик --> Рассчитана : calculate
+Рассчитана --> Просмотрена : view
+Просмотрена --> Сохранена : save
+Сохранена --> [*]
+
+Черновик --> Архивная : expire
+Рассчитана --> Архивная : updatePassScore
+Просмотрена --> Архивная : expire
+Сохранена --> Архивная : updatePassScore
+@enduml

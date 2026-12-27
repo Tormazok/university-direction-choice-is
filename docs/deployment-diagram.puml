@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Arial
+
+node "Клиентский браузер" as Client {
+  artifact "React SPA"
+}
+
+node "Балансировщик" as LB {
+  artifact "Nginx / Ingress"
+}
+
+node "Сервер приложений #1" as App1 {
+  artifact "API Gateway"
+  artifact "AuthService"
+  artifact "RecommendationService"
+  artifact "CatalogService"
+  artifact "UserService"
+}
+
+node "Сервер приложений #2" as App2 {
+  artifact "API Gateway"
+  artifact "AuthService"
+  artifact "RecommendationService"
+  artifact "CatalogService"
+  artifact "UserService"
+}
+
+node "Сервер БД" as DB {
+  artifact "PostgreSQL"
+  artifact "Redis"
+}
+
+Client -- LB : HTTPS
+LB -- App1 : HTTP
+LB -- App2 : HTTP
+App1 -- DB : TCP
+App2 -- DB : TCP
+@enduml

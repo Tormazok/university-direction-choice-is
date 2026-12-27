@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName Arial
+
+actor Абитуриент
+participant WebClient
+participant APIGateway
+participant AuthService
+participant RecommendationService
+participant CatalogService
+database Database
+
+Абитуриент -> WebClient : запрос рекомендаций
+WebClient -> APIGateway : GET /api/recommendations
+APIGateway -> AuthService : проверка JWT
+AuthService --> APIGateway : токен валиден
+APIGateway -> RecommendationService : запрос
+RecommendationService -> Database : SELECT профиль и ЕГЭ
+Database --> RecommendationService : данные
+RecommendationService -> CatalogService : запрос направлений
+CatalogService --> RecommendationService : каталог
+RecommendationService -> RecommendationService : расчёт оценок
+RecommendationService --> APIGateway : список
+APIGateway --> WebClient : JSON
+WebClient --> Абитуриент : отображение
+@enduml

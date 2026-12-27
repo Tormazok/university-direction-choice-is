@@ -1,0 +1,67 @@
+@startuml
+skinparam defaultFontName Arial
+
+entity "User" as User {
+  * id : int <<PK>>
+  --
+  * email : string <<IDX>>
+  password_hash : string
+  role : string
+  created_at : datetime
+}
+
+entity "ApplicantProfile" as Profile {
+  * user_id : int <<FK>>
+  --
+  full_name : string
+  interests_json : json
+}
+
+entity "ExamResult" as Exam {
+  * id : int <<PK>>
+  --
+  * user_id : int <<FK, IDX>>
+  subject : string
+  score : int
+  year : int
+}
+
+entity "Faculty" as Faculty {
+  * id : int <<PK>>
+  --
+  name : string
+  description : text
+}
+
+entity "Direction" as Direction {
+  * id : int <<PK>>
+  --
+  * faculty_id : int <<FK>>
+  code : string
+  name : string
+  * pass_score : int
+  quota : int <<IDX>>
+}
+
+entity "Recommendation" as Rec {
+  * id : int <<PK>>
+  --
+  * user_id : int <<FK, IDX>>
+  * direction_id : int <<FK, IDX>>
+  match_score : float
+  created_at : datetime
+}
+
+entity "Favorite" as Fav {
+  * user_id : int <<FK>>
+  * direction_id : int <<FK>>
+}
+
+User ||--o| Profile
+User ||--o{ Exam
+Faculty ||--o{ Direction
+User ||--o{ Rec
+User ||--o{ Fav
+Direction ||--o{ Rec
+Direction ||--o{ Fav
+@enduml
